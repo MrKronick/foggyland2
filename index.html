@@ -1,11 +1,147 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=https://site.foggyland.ru/">
-  <title>Перенаправление...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoggyLand | Перенаправление</title>
+    <style>
+        :root {
+            --bg: #1a2e0f;
+            --text: #fefce8;
+            --gold: #c2a44a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Туманный фон */
+        .fog {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(255,255,240,0.1) 0%, transparent 70%),
+                        radial-gradient(ellipse at 80% 20%, rgba(255,255,240,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            animation: fogDrift 20s infinite alternate ease-in-out;
+        }
+        @keyframes fogDrift {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .card {
+            background: rgba(255, 255, 245, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 50px -10px rgba(0,0,0,0.4), 0 0 0 1px rgba(200, 160, 50, 0.2);
+            border: 1px solid rgba(200, 160, 50, 0.3);
+            z-index: 2;
+            max-width: 500px;
+            margin: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c2a44a, #e8d48b, #7fa052);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 6px rgba(200,180,60,0.4)); }
+            100% { filter: drop-shadow(0 0 16px rgba(240,210,80,0.7)); }
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #d4dca8;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .timer {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(200, 160, 50, 0.15);
+            border: 1px solid var(--gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+        .timer-circle {
+            width: 36px;
+            height: 36px;
+            border: 3px solid rgba(200, 160, 50, 0.3);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .manual-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #ffecaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .manual-link:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-  <p>Если редирект не сработал, <a href="https://site.foggyland.ru/">нажмите сюда</a>.</p>
+    <div class="fog"></div>
+
+    <div class="card">
+        <h1>🌫️ FOGGYLAND</h1>
+        <p>Вы будете перенаправлены на основной сайт через</p>
+        <div class="timer" id="countdown">
+            <span id="timerNumber">5</span> сек
+        </div>
+        <p style="font-size:0.9rem; margin-top: 1rem; color: #a7b87e;">
+            Если перенаправление не произошло, нажмите на кнопку ниже.
+        </p>
+        <a href="https://site.foggyland.ru" class="manual-link">Перейти сейчас →</a>
+    </div>
+
+    <script>
+        let seconds = 5;
+        const timerEl = document.getElementById('timerNumber');
+        const countdown = setInterval(() => {
+            seconds--;
+            timerEl.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = 'https://site.foggyland.ru';
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
